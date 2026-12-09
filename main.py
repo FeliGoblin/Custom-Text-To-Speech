@@ -1,5 +1,6 @@
 import asyncio
 import logging
+import os
 import re
 import sys
 from datetime import UTC, datetime
@@ -232,7 +233,7 @@ class MainWindow(QMainWindow):
                 f" [{tag.value}] ",
                 click=partial(self.insert_tag, tag.value),
             )
-            btn.setStyleSheet("QPushButton { font-size: 13px; border: none; }")
+            btn.setStyleSheet("QPushButton { font-size: 12px; border: none; }")
             btn.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
             tag_row.addWidget(btn)
 
@@ -376,6 +377,7 @@ class MainWindow(QMainWindow):
         self.player.pause()
         self.player.set_media(vlc.Media(file))
         self.player.audio_set_volume(90)
+        self.player.set_rate(1.2)
         self.player.audio_output_device_set(None, channel)
         _LOGGER.info("Playing audio file (%s) on %s", file, Const(channel).name)
         self.player.play()
@@ -860,11 +862,15 @@ def setup_event_loop(app):
 
 
 def main():
+
+    if sys.platform.startswith("linux"):
+        os.environ["QT_QPA_PLATFORM"] = "xcb"   # must be set before QApplication exists
+
     app = QApplication(sys.argv)
     QFontDatabase.addApplicationFont(
         "PTN77F.ttf"  # font from https://github.com/desero/pt-sans
     )
-    app.setFont(QFont("PT Sans"))
+    app.setFont(QFont("PT Sans", 11))
     app.setStyle("Fusion")
 
     window = MainWindow(app)

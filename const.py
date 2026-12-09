@@ -64,15 +64,14 @@ class Emotion(StrEnum):
     WHISPERING = "Whispering"
 
 class VoiceTags(StrEnum):
-    WHISPER = "whispers"
-    SARCASTIC = "sarcastic"
+    WHISPER = "whisper"
     ANGRY = "angry"
-    CURIOUS = "curious"
-    EXCITED = "excited"
+    SEDUCTIVE = "seductive"
     CRYING = "crying"
     SHOUT = "shout"
     LAUGH = "laugh"
     SIGH = "sigh"
+    GASP = "gasp"
     EXHALE = "exhale"
 
 class Voice(StrEnum):
@@ -115,37 +114,37 @@ class PhraseMacro(Enum):
 
     YES = {
         Const.LABEL: "Yes",
-        Const.WIDTH: 40,
+        Const.WIDTH: 35,
         Const.PHRASE: "Yes",
     }
     NO = {
         Const.LABEL: "No",
-        Const.WIDTH: 40,
+        Const.WIDTH: 30,
         Const.PHRASE: "No",
     }
     OKAY = {
         Const.LABEL: "Ok",
-        Const.WIDTH: 40,
+        Const.WIDTH: 30,
         Const.PHRASE: "Okay",
     }
     CANTDO = {
         Const.LABEL: "Can't do that",
-        Const.WIDTH: 90,
+        Const.WIDTH: 100,
         Const.PHRASE: "I can't do that",
     }
     INTERRUPT = {
         Const.LABEL: "Interrupting",
-        Const.WIDTH: 90,
+        Const.WIDTH: 100,
         Const.PHRASE: "Interrupting",
     }
     NOINTERRUPT = {
         Const.LABEL: "No interrupt",
-        Const.WIDTH: 90,
+        Const.WIDTH: 100,
         Const.PHRASE: "I can't interrupt",
     }
     DISPEL = {
         Const.LABEL: "Dispel",
-        Const.WIDTH: 60,
+        Const.WIDTH: 55,
         Const.PHRASE: "Dispel me",
     }
 
